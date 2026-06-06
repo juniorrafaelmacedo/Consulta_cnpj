@@ -1,0 +1,6 @@
+{
+  "name": "GitHub Code Refiner",
+  "description": "Um assistente interativo para ler, refinar e otimizar códigos diretamente de repositórios do GitHub.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
