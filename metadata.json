@@ -1,6 +1,6 @@
 {
-  "name": "GitHub Code Refiner",
-  "description": "Um assistente interativo para ler, refinar e otimizar códigos diretamente de repositórios do GitHub.",
+  "name": "Consultor de CNPJ",
+  "description": "Uma aplicação web para consultar informações de empresas brasileiras a partir de seu CNPJ, utilizando dados públicos do governo através da BrasilAPI.",
   "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+  "majorCapabilities": []
 }

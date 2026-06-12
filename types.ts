@@ -1,4 +1,4 @@
-// Tipos baseados na documentação da API publica.cnpj.ws och para mocks/demo
+// Tipos baseados na documentação da API publica.cnpj.ws
 
 export interface Estado {
   id: number;
@@ -34,12 +34,14 @@ export interface CapitalSocial {
   data_ultima_atualizacao: string | null;
 }
 
-export interface Socio {
-  nome: string;
-  faixa_etaria: string;
-  qualificacao_socio: {
-    descricao: string;
-  };
+export interface AtividadeEconomica {
+  id: string;
+  secao: string;
+  divisao: string;
+  grupo: string;
+  classe: string;
+  subclasse: string;
+  descricao: string;
 }
 
 export interface Estabelecimento {
@@ -51,9 +53,11 @@ export interface Estabelecimento {
   data_inicio_atividade: string;
   cnae_fiscal?: string;
   cnae_fiscal_descricao?: string;
+  atividade_principal?: AtividadeEconomica;
+  atividades_secundarias?: AtividadeEconomica[];
   logradouro: string;
   numero: string;
-  complemento: string | null;
+  complemento: string;
   bairro: string;
   cep: string;
   ddd1: string;
@@ -66,10 +70,6 @@ export interface Estabelecimento {
     nome: string;
   };
   inscricoes_estaduais: InscricaoEstadual[];
-  atividades_secundarias?: {
-    codigo: string;
-    descricao: string;
-  }[];
 }
 
 export interface CnpjWsData {
@@ -81,16 +81,19 @@ export interface CnpjWsData {
   porte: Porte;
   natureza_juridica: NaturezaJuridica;
   simples?: {
-    simples: 'S' | 'N' | null;
+    simples: string | null;
+    mei: string | null;
     data_opcao_simples: string | null;
+    data_exclusao_simples: string | null;
+    data_opcao_mei: string | null;
+    data_exclusao_mei: string | null;
   };
   estabelecimento: Estabelecimento;
-  socios?: Socio[];
+  // O endpoint /cnpj/:numero retorna apenas o estabelecimento correspondente
 }
 
 export interface ProgressState {
   current: number;
   total: number;
   startTime: number;
-  cooldownRemaining?: number;
 }
